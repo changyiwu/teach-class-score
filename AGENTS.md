@@ -1,4 +1,4 @@
-# 課堂表現登記系統 (teach-class-score)（專案藍圖）
+# 課堂表現 (teach-class-score)（專案藍圖）
 
 > 本檔為跨 Agent 通用的專案藍圖（AGENTS.md 開放標準）。任何 Agent 的每個 session 都應先讀本檔＋`handoff.md`。
 
