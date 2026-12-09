@@ -1,0 +1,3 @@
+# check-deps.py 的豁免清單（見 agent-project-flow/tools/check-deps.py）
+skill:yaml-infographic  # 只用來重生 infographics/，該目錄含個資、不進版控，外部使用者本來就無法重生
+skill:draw              # 同上，AGENTS.md 記的是維護者重生資訊圖表的做法
