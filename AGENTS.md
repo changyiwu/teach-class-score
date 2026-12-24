@@ -24,7 +24,7 @@
 - 更新 GAS 只用 `clasp redeploy <既有部署 ID>`，不可用 `clasp deploy`（會產生新網址）。部署 ID 是 `app.js` 的 `GAS_API_URL` 裡 `/s/` 與 `/exec` 之間那一段；clasp 是 3.x，`redeploy` 即 `update-deployment`
 - 前後端協定綁在一起：改動 action 時，`clasp push`＋`redeploy` 與 `git push` 要一起做
 - 驗線上版本直接抓檔案比對，不信 GitHub Pages 的 builds API（會延遲數分鐘仍回報舊 commit）
-- curl 測 GAS `/exec` 會被 302 轉址擋掉，改用瀏覽器測
+- 用 curl 測 GAS `/exec`：`curl -sL -H "Content-Type: text/plain" -d '<json>' <網址>`。一定要 `-L`，而且不可加 `--post301`／`--post302`／`--post303`：Google 會 302 轉到 `script.googleusercontent.com`，那一段要用 GET 取，硬用 POST 會回 411 或「找不到網頁」。這樣只測得到不需登入的 action（`create_pairing`、`login`）
 - 需登入的 action 無法從外部驗證：未帶 session 一律回 401，分不出「沒權限」與「action 不存在」
 - 前端上線後，教室大螢幕第一次開啟先按 `Ctrl + Shift + R`：`index.html` 引用的 `app.js`／`raffle.js`／`style.css` 沒有版本參數，會吃到舊快取
 
