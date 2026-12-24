@@ -224,11 +224,13 @@ git push origin main
 這份 repo 不含圖檔。自己部署時要用這個功能，需要：
 
 1. 在雲端硬碟建一個資料夾（不要分享給任何人），放進圖檔。檔名要與 `gas/Code.js` 的 `INFOGRAPHIC_FILES` 一致（預設是 `teacher-profile.webp`、`teaching-flow.webp`、`grading.webp`、`conduct.webp`）。建議先壓成 WebP，每張 100 KB 上下，開圖才快
-2. 把 `gas/Code.js` 的 `INFOGRAPHIC_FOLDER_ID` 換成**你自己那個資料夾的 ID**，再 `clasp push` 並更新部署。repo 裡現有的值是原作者的資料夾，別人讀不到
+2. 讓後端找得到這個資料夾，兩種做法擇一，都不必改程式：
+   - 把資料夾放在 `ClassScoreDB` 試算表所在的資料夾底下，路徑取名 `infographics/private`。後端第一次開圖時會自己找到並記下來
+   - 或在 Apps Script 編輯器的「專案設定 → 指令碼屬性」新增 `INFOGRAPHIC_FOLDER_ID`，值填資料夾 ID（資料夾網址 `folders/` 後面那一段）
 3. （選用）在同一個資料夾放 `meta.json`，內容是 `{ "圖的 key": "這張圖的文字描述" }`，作為圖片的替代文字。沒有這個檔也能開圖
 4. 要增減圖片或改標題：`gas/Code.js` 的 `INFOGRAPHIC_FILES`、`app.js` 的 `INFOGRAPHICS`、`index.html` 的 `#infographic-menu` 三處的 key 要一致
 
-不設定的話，點選單項目只會顯示無法載入圖表，其他功能不受影響。
+不設定的話，點選單項目只會顯示「尚未設定圖表資料夾」，其他功能不受影響。
 
 ### 考卷檢討（選用）
 

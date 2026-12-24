@@ -102,7 +102,7 @@
 - 整個 `infographics/` 不進版控：spec 與提示詞含教師個人資料，而這個 repo 是公開的。目錄只靠雲端硬碟保存，沒有版本保護，誤刪誤改無法用 git 復原，動之前想清楚
 - 個資進了公開 repo 就回不來：事後清除（2026-08-29 做過，刪除重建 repo）追不回已被 clone、抓取或快取的副本。評估新的個資風險時把這點算進去
 - 供圖的是 `infographics/private/`，經雲端硬碟同步成 Drive 私有資料夾（權限只有擁有者）。前端要圖一律走 `get_infographic`，後端驗過 session 才回 base64
-- 資料夾 ID 是 `gas/Code.js` 的 `INFOGRAPHIC_FOLDER_ID`。它不是密鑰（部署設定是 `executeAs: USER_DEPLOYING`，外人拿到 ID 也開不了），但不必再抄到文件裡
+- 圖表資料夾的 ID 不寫進 repo 的任何檔案，存在 GAS 的指令碼屬性 `INFOGRAPHIC_FOLDER_ID`。屬性沒設（或那個資料夾已失效、已丟垃圾桶）時，後端從 `ClassScoreDB` 所在的資料夾往下找 `infographics/private` 並自動記下來（`getInfographicFolder`）。所以 `infographics/private/` 不可改名或搬走；同一層也不要留第二個叫 `private` 的資料夾
 - `get_infographic` 的 key 必須走 `INFOGRAPHIC_FILES` 白名單，並用 `hasOwnProperty` 檢查。絕不可把前端傳來的字串當檔名，否則登入者能讀出該資料夾的任意檔案
 - alt 文字放 `infographics/private/meta.json`，隨圖從 Drive 取回，絕不可寫進前端或 repo（教師簡歷的 alt 本身就是個資）。`app.js` 的 `INFOGRAPHICS` 只准放標題
 - `meta.json` 讀不到或壞掉只會少 alt，不可讓圖開不起來（`readInfographicAlt` 一律回空字串，前端退回用標題）

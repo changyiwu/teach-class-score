@@ -24,8 +24,11 @@ var LOG_SHEET_NAME = "_Log";
 var LOG_MAX_ROWS = 5000;                     // 超過即從最舊的開始裁切
 var LOG_TRIM_BATCH = 500;                    // 每次裁切的筆數，避免頻繁刪列
 // 課堂資訊圖表：圖檔放在雲端硬碟的私有資料夾（不進公開 repo），由後端驗證 session 後回傳。
-// 部署設定是 executeAs = USER_DEPLOYING，因此這裡以擁有者權限讀取，外人拿到資料夾 ID 也開不了。
-var INFOGRAPHIC_FOLDER_ID = "1HJY9LryVVcMAd9kikx2_G5800W2fyE7D";
+// 部署設定是 executeAs = USER_DEPLOYING，因此這裡以擁有者權限讀取。
+// 資料夾 ID 不寫在本檔（公開 repo），存在指令碼屬性 INFOGRAPHIC_FOLDER_ID。
+// 屬性沒設時，依固定路徑找一次並記下來：ClassScoreDB 試算表所在的資料夾 / infographics / private。
+var INFOGRAPHIC_FOLDER_PROPERTY = "INFOGRAPHIC_FOLDER_ID";
+var INFOGRAPHIC_FOLDER_PATH = ["infographics", "private"];
 
 // key 一律經白名單映射成檔名。**絕不可**直接把前端傳來的字串當檔名，
 // 否則任何登入者都能藉此讀出該資料夾內的任意檔案。
@@ -428,6 +431,54 @@ function handleLogout(session) {
 
 // ==================== 課堂資訊圖表 ====================
 
+var _infographicFolderCache = null;
+
+// 取得圖表資料夾；找不到回 null。先看指令碼屬性，沒有（或那個資料夾已失效、已丟進垃圾桶）
+// 才依 INFOGRAPHIC_FOLDER_PATH 從試算表所在的資料夾往下找，找到就把 ID 記進屬性。
+function getInfographicFolder() {
+  if (_infographicFolderCache) {
+    return _infographicFolderCache;
+  }
+
+  var properties = PropertiesService.getScriptProperties();
+  var id = properties.getProperty(INFOGRAPHIC_FOLDER_PROPERTY);
+
+  if (id) {
+    try {
+      var known = DriveApp.getFolderById(id);
+      if (!known.isTrashed()) {
+        _infographicFolderCache = known;
+        return known;
+      }
+    } catch (e) {
+      // 資料夾 ID 失效，往下重新找
+    }
+    properties.deleteProperty(INFOGRAPHIC_FOLDER_PROPERTY);
+  }
+
+  var parents = DriveApp.getFileById(getSpreadsheet().getId()).getParents();
+  if (!parents.hasNext()) return null;
+
+  var folder = parents.next();
+  for (var i = 0; i < INFOGRAPHIC_FOLDER_PATH.length; i++) {
+    var found = null;
+    var subs = folder.getFoldersByName(INFOGRAPHIC_FOLDER_PATH[i]);
+    while (subs.hasNext()) {
+      var candidate = subs.next();
+      if (!candidate.isTrashed()) {
+        found = candidate;
+        break;
+      }
+    }
+    if (!found) return null;
+    folder = found;
+  }
+
+  properties.setProperty(INFOGRAPHIC_FOLDER_PROPERTY, folder.getId());
+  _infographicFolderCache = folder;
+  return folder;
+}
+
 // 回傳一張資訊圖表的 base64 內容。圖檔不在公開 repo，只有通過 session 驗證才拿得到。
 function handleGetInfographic(key) {
   if (typeof key !== "string" || !Object.prototype.hasOwnProperty.call(INFOGRAPHIC_FILES, key)) {
@@ -438,7 +489,12 @@ function handleGetInfographic(key) {
   var fileName = INFOGRAPHIC_FILES[key];
 
   try {
-    var files = DriveApp.getFolderById(INFOGRAPHIC_FOLDER_ID).getFilesByName(fileName);
+    var folder = getInfographicFolder();
+    if (!folder) {
+      return jsonResponse({ success: false, error: "尚未設定圖表資料夾" });
+    }
+
+    var files = folder.getFilesByName(fileName);
     if (!files.hasNext()) {
       return jsonResponse({ success: false, error: "圖檔不存在：" + fileName });
     }
@@ -460,7 +516,10 @@ function handleGetInfographic(key) {
 // 取一張圖的無障礙描述。meta.json 缺漏或壞掉都只是少了描述，不該讓整張圖開不起來。
 function readInfographicAlt(key) {
   try {
-    var files = DriveApp.getFolderById(INFOGRAPHIC_FOLDER_ID).getFilesByName(INFOGRAPHIC_META_FILE);
+    var folder = getInfographicFolder();
+    if (!folder) return "";
+
+    var files = folder.getFilesByName(INFOGRAPHIC_META_FILE);
     if (!files.hasNext()) return "";
 
     var meta = JSON.parse(files.next().getBlob().getDataAsString("UTF-8"));
