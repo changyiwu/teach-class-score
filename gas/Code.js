@@ -362,7 +362,16 @@ function handleLogin(request) {
     Utilities.sleep(GLOBAL_THROTTLE_MS);
   }
 
-  var dbPassword = getSetting("Password", "1234").toString().trim();
+  // 讀不到密碼（Password 那一列被刪掉、留空或試算表讀取失敗）就拒絕登入，
+  // 不退回任何預設值：否則刪掉那一列就等於把密碼改回眾所周知的佔位值。
+  var dbPassword = getSetting("Password", "").toString().trim();
+  if (!dbPassword) {
+    return jsonResponse({
+      success: false,
+      error: "尚未設定密碼，請在試算表 _Settings 分頁的 Password 填入密碼"
+    });
+  }
+
   var passwordInput = (request.password === undefined || request.password === null)
                       ? "" : request.password.toString().trim();
 

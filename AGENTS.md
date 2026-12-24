@@ -37,7 +37,7 @@
 
 **登入與安全**
 
-- 密碼放 `_Settings` 分頁。session 由後端以 `CacheService` 管理，時長看 `_Settings` 的 `SessionDurationMinutes`（預設 45 分鐘），前端從登入回應取得，不可硬編碼
+- 密碼放 `_Settings` 分頁；讀不到（那一列被刪或留空）就拒絕登入，不設任何退回值。session 由後端以 `CacheService` 管理，時長看 `_Settings` 的 `SessionDurationMinutes`（預設 45 分鐘），前端從登入回應取得，不可硬編碼
 - 登入採配對通道：大螢幕向後端申請 `pairId`（放進 QR Code，視為公開）與 `pollKey`（只留在大螢幕）。手機只送密碼、拿不到 token；token 只交付給握有 `pollKey` 的大螢幕，且只交付一次
 - session token 一律由後端產生（`Utilities.getUuid()`），前端不得自行產生
 - session token 只存記憶體，不進 `localStorage`／`sessionStorage`（後者會被「重新開啟已關閉的分頁」帶回來）。重新整理或關分頁即登出。啟動時 `clearLocalSession` 會清掉舊版留在 `localStorage` 的 `session_token`／`session_expiry`
