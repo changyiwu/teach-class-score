@@ -17,7 +17,7 @@
 - 2026-09-16：學生卡片最小寬度 `160px → 140px`（純 CSS，GAS 維持 `@11`）；教室實機確認考卷檢討、加分動畫與音效、第四張圖頁尾文案、幸運抽籤、前三張資訊圖表皆通過，**真人待驗項全數清空**；`PC-YI-FY` 上的兩份備份 bundle（含個資那份）永久刪除完畢
 - 2026-09-15：新增「幸運抽籤」（移植自 `teach-class-tools`，純前端 `raffle.js`，GAS 維持 `@11`）；頁首分頁列寬度改為 `clamp(160px, calc(100vw - 920px), 40vw)`；抽籤名單與紀錄改存 localStorage（只存座號）；修正手機寬度下背景光暈撐寬整頁
 
-## 目標與路線圖
+## 待辦
 - [x] 後端 Google Apps Script API 設計與 clasp 部署
 - [x] 後端 Google 試算表自動化建立與 `_Settings` 設計
 - [x] 前端 SPA 介面 (HTML5 / CSS 毛玻璃設計 / JS 邏輯) 編寫
@@ -86,14 +86,6 @@ teach-class-score/
 ├── ClassScoreDB.gsheet        # 雲端硬碟同步下來的試算表捷徑（已 gitignore）
 └── ClassScoreBackend.gscript  # 雲端硬碟同步下來的 GAS 專案捷徑（已 gitignore）
 ```
-
-## 同步層級（本專案初始化至第 3 層級）
-
-| 層級 | 平台 | 位置 | 讀取時機 |
-|------|------|------|---------|
-| L1 | 本地（GDrive） | `AGENTS.md`＋`handoff.md` | 每個 session |
-| L2 | GitHub | [changyiwu/teach-class-score](https://github.com/changyiwu/teach-class-score) | 指定時 |
-| L3 | Obsidian | `teach-class-score/專案工作流程.md` | 有需要時 |
 
 ## 三個檔案的職責（依「時效性」分家，不是依「詳細程度」）
 
@@ -214,6 +206,8 @@ teach-class-score/
 - **抽籤動畫一律以時間計算，不可寫成「每幀乘一次摩擦係數」**：教室電視常掉到 30fps 以下，以幀計算的轉盤會轉上兩倍久（2026-10-28 前的轉盤在 30fps 要 12 秒以上）。轉盤停下約 3 秒由 `RAFFLE_WHEEL_FRICTION` 決定，拉霸看 `RAFFLE_SLOT_SPIN_MS`
 
 ## 工作約定
+
+- 同步：GitHub `changyiwu/teach-class-score`（公開）；Obsidian 筆記 `teach-class-score/專案工作流程.md`。
 - 任何 Agent、任何電腦：**開工先讀 `handoff.md`，收工必更新 `handoff.md`**
 - 修改共用檔案前先讀最新內容，避免覆蓋其他 Agent 的變更
 - 所有回應與文件使用繁體中文
