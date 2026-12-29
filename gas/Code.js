@@ -26,7 +26,7 @@ var LOG_TRIM_BATCH = 500;                    // 每次裁切的筆數，避免�
 // 課堂資訊圖表：圖檔放在雲端硬碟的私有資料夾（不進公開 repo），由後端驗證 session 後回傳。
 // 部署設定是 executeAs = USER_DEPLOYING，因此這裡以擁有者權限讀取。
 // 資料夾 ID 不寫在本檔（公開 repo），存在指令碼屬性 INFOGRAPHIC_FOLDER_ID。
-// 屬性沒設時，依固定路徑找一次並記下來：ClassScoreDB 試算表所在的資料夾 / infographics / private。
+// 屬性沒設時，依固定路徑找一次並記下來：ClassScoreDB 試算表所在的資料夾（或它的上一層）/ infographics / private。
 var INFOGRAPHIC_FOLDER_PROPERTY = "INFOGRAPHIC_FOLDER_ID";
 var INFOGRAPHIC_FOLDER_PATH = ["infographics", "private"];
 
@@ -456,13 +456,27 @@ function getInfographicFolder() {
     properties.deleteProperty(INFOGRAPHIC_FOLDER_PROPERTY);
   }
 
+  // 試算表可能直接放在專案資料夾，也可能在它底下的 cloud/，所以同層找不到就再往上找一層
   var parents = DriveApp.getFileById(getSpreadsheet().getId()).getParents();
-  if (!parents.hasNext()) return null;
+  for (var level = 0; level < 2 && parents.hasNext(); level++) {
+    var base = parents.next();
+    var folder = findSubfolderByPath(base, INFOGRAPHIC_FOLDER_PATH);
+    if (folder) {
+      properties.setProperty(INFOGRAPHIC_FOLDER_PROPERTY, folder.getId());
+      _infographicFolderCache = folder;
+      return folder;
+    }
+    parents = base.getParents();
+  }
+  return null;
+}
 
-  var folder = parents.next();
-  for (var i = 0; i < INFOGRAPHIC_FOLDER_PATH.length; i++) {
+// 從 base 依序往下找子資料夾，略過垃圾桶裡的；任何一層找不到就回 null
+function findSubfolderByPath(base, path) {
+  var folder = base;
+  for (var i = 0; i < path.length; i++) {
     var found = null;
-    var subs = folder.getFoldersByName(INFOGRAPHIC_FOLDER_PATH[i]);
+    var subs = folder.getFoldersByName(path[i]);
     while (subs.hasNext()) {
       var candidate = subs.next();
       if (!candidate.isTrashed()) {
@@ -473,9 +487,6 @@ function getInfographicFolder() {
     if (!found) return null;
     folder = found;
   }
-
-  properties.setProperty(INFOGRAPHIC_FOLDER_PROPERTY, folder.getId());
-  _infographicFolderCache = folder;
   return folder;
 }
 
