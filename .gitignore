@@ -29,9 +29,11 @@ handoff.md
 # 圖檔本身也只該存在於 Drive 私有資料夾。這個 repo 是公開的，放進來就等於公開。
 infographics/
 
-# 雲端硬碟同步下來的試算表／指令碼捷徑（含 doc id 與 script id），只留在本機不進公開 repo
-ClassScoreDB.gsheet
-ClassScoreBackend.gscript
+# 雲端硬碟同步下來的試算表／指令碼捷徑（含 doc id 與 script id），統一放 cloud/，不進公開 repo。
+# 下面兩行副檔名是保險：捷徑檔萬一又出現在別處也不會被 commit
+cloud/
+*.gsheet
+*.gscript
 
 # 產出一律放 output/，不進 git
 output/

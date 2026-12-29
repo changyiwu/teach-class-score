@@ -43,8 +43,8 @@
 
 **雲端資產**
 
-- 試算表 `ClassScoreDB` 與 GAS 專案 `ClassScoreBackend` 都放在雲端硬碟的本專案資料夾。它們的 ID 不寫進文件，要用時看本機的捷徑檔 `ClassScoreDB.gsheet`／`ClassScoreBackend.gscript`
-- 兩個捷徑檔內容是 doc id 與 script id，已 gitignore。日後再把雲端檔搬進專案資料夾，要同步補 gitignore
+- 試算表 `ClassScoreDB` 與 GAS 專案 `ClassScoreBackend` 都放在雲端硬碟本專案資料夾的 `cloud/`。它們的 ID 不寫進文件，要用時看本機的捷徑檔 `cloud/ClassScoreDB.gsheet`／`cloud/ClassScoreBackend.gscript`
+- 捷徑檔內容是 doc id 與 script id，`cloud/` 整個已 gitignore。日後再把雲端檔搬進專案，一律放 `cloud/`；`.gsheet`／`.gscript` 以外的類型不可放在別處，gitignore 擋不到
 - 搬動這兩個檔案不影響運作，不必 redeploy：clasp 認 `scriptId`，後端取試算表走 `openById`（找不到才用檔名全 Drive 搜尋）
 - GAS 專案是獨立式的，不是綁在試算表裡；它與試算表是兩個 Drive 檔案，搬動要分別處理
 
@@ -74,7 +74,7 @@
 - 整個 `infographics/` 不進版控：spec 與提示詞含教師個人資料，而這個 repo 是公開的。目錄只靠雲端硬碟保存，沒有版本保護，誤刪誤改無法用 git 復原，動之前想清楚
 - 個資進了公開 repo 就回不來：事後清除（2026-08-29 做過，刪除重建 repo）追不回已被 clone、抓取或快取的副本。評估新的個資風險時把這點算進去
 - 供圖的是 `infographics/private/`，經雲端硬碟同步成 Drive 私有資料夾（權限只有擁有者）。前端要圖一律走 `get_infographic`，後端驗過 session 才回 base64
-- 圖表資料夾的 ID 不寫進 repo 的任何檔案，存在 GAS 的指令碼屬性 `INFOGRAPHIC_FOLDER_ID`。屬性沒設（或那個資料夾已失效、已丟垃圾桶）時，後端從 `ClassScoreDB` 所在的資料夾往下找 `infographics/private` 並自動記下來（`getInfographicFolder`）。所以 `infographics/private/` 不可改名或搬走；同一層也不要留第二個叫 `private` 的資料夾
+- 圖表資料夾的 ID 不寫進 repo 的任何檔案，存在 GAS 的指令碼屬性 `INFOGRAPHIC_FOLDER_ID`。屬性沒設（或那個資料夾已失效、已丟垃圾桶）時，後端從 `ClassScoreDB` 所在的資料夾往下找 `infographics/private` 並自動記下來（`getInfographicFolder`）。但 `ClassScoreDB` 現在在 `cloud/`，這條自動尋找已找不到圖表，線上全靠已記下的屬性：屬性遺失或圖表資料夾換新時，要手動把新 ID 填進指令碼屬性。`infographics/private/` 不可刪除重建；同一層也不要留第二個叫 `private` 的資料夾
 - `get_infographic` 的 key 必須走 `INFOGRAPHIC_FILES` 白名單，並用 `hasOwnProperty` 檢查。絕不可把前端傳來的字串當檔名，否則登入者能讀出該資料夾的任意檔案
 - alt 文字放 `infographics/private/meta.json`，隨圖從 Drive 取回，絕不可寫進前端或 repo（教師簡歷的 alt 本身就是個資）。`app.js` 的 `INFOGRAPHICS` 只准放標題
 
