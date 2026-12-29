@@ -432,7 +432,7 @@ function drawRaffleWheel() {
     const radius = size / 2 - 15;
     const accent = raffleCssVar("--accent-blue", "#06b6d4");
     const textMain = raffleCssVar("--text-primary", "#f8fafc");
-    const font = "'Outfit', 'Noto Sans TC', sans-serif";
+    const font = "'Inter', 'Noto Sans TC', sans-serif";
 
     ctx.clearRect(0, 0, size, size);
 
@@ -489,7 +489,7 @@ function drawRaffleWheel() {
     }
     ctx.globalAlpha = 1;
 
-    ctx.fillStyle = "#1a1f2c";
+    ctx.fillStyle = "#161b22";
     ctx.beginPath();
     ctx.arc(cx, cy, 35, 0, Math.PI * 2);
     ctx.fill();

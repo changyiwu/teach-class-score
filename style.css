@@ -6,6 +6,10 @@
     --bg-elevated: #21262d;
     --bg-glass: #161b22;
     --border-glass: rgba(240, 246, 252, 0.10);
+    --bg-hover: #1c232d;
+    --accent-soft: rgba(56, 189, 248, 0.12);
+    --accent-border: rgba(56, 189, 248, 0.42);
+    --heading-gradient: linear-gradient(180deg, #ffffff 0%, #c9d1d9 100%);
     --border-hover: rgba(240, 246, 252, 0.22);
     --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
@@ -73,6 +77,12 @@ body {
     background: rgba(139, 148, 158, 0.55);
 }
 
+button:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid var(--accent-blue-hover);
+    outline-offset: 2px;
+}
+
 /* ==================== GENERAL LAYOUTS ==================== */
 .app-container {
     width: 100%;
@@ -99,7 +109,7 @@ body {
     justify-content: center;
     gap: 8px;
     font-family: var(--font-heading);
-    font-weight: 500;
+    font-weight: 600;
     font-size: 1rem;
     padding: 10px 20px;
     border-radius: var(--border-radius-sm);
@@ -128,7 +138,7 @@ body {
     box-shadow: var(--inset-highlight);
 }
 .btn-secondary:hover {
-    background: #293038;
+    background: var(--bg-hover);
     border-color: var(--border-hover);
 }
 
@@ -143,8 +153,9 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 24px;
-    background: rgba(13, 17, 23, 0.88);
+    min-height: 58px;
+    padding: 8px 24px;
+    background: rgba(13, 17, 23, 0.84);
     backdrop-filter: blur(16px) saturate(140%);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     border-bottom: 1px solid var(--border-glass);
@@ -160,14 +171,18 @@ body {
 }
 .logo-icon {
     display: block;
-    width: 48px;
-    height: 48px;
+    width: 36px;
+    height: 36px;
+    padding: 3px;
+    border-radius: 8px;
+    border: 1px solid var(--border-glass);
+    background: var(--bg-secondary);
     object-fit: contain;
 }
 .logo-text {
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: 1.25rem;
+    font-size: 1.1rem;
     letter-spacing: -0.01em;
     color: var(--text-primary);
 }
@@ -176,9 +191,9 @@ body {
 .tabs-container {
     display: flex;
     gap: 6px;
-    background: var(--bg-primary);
+    background: var(--bg-secondary);
     padding: 4px;
-    border-radius: var(--border-radius-sm);
+    border-radius: 12px;
     border: 1px solid var(--border-glass);
     /* 讓出寬度給頁首右側的按鈕列，否則會擠掉登出鈕。920px ≈ 左側 logo（221）＋右側按鈕列（553）
        ＋頁首內距（48）＋左右各約 20px 留白；右側再加東西就要跟著調大（見 AGENTS.md〈UI/UX 設計〉） */
@@ -193,11 +208,11 @@ body {
 
 .tab-btn {
     font-family: var(--font-heading);
-    font-weight: 500;
+    font-weight: 600;
     font-size: 0.92rem;
     color: var(--text-secondary);
     padding: 8px 14px;
-    border-radius: 7px;
+    border-radius: 9px;
     background: transparent;
     border: 1px solid transparent;
     cursor: pointer;
@@ -209,10 +224,10 @@ body {
     background: rgba(240, 246, 252, 0.05);
 }
 .tab-btn.active {
-    color: var(--text-on-accent);
-    font-weight: 600;
-    background: var(--accent-blue);
-    box-shadow: var(--shadow-sm);
+    color: var(--text-primary);
+    background: var(--bg-elevated);
+    border-color: var(--accent-border);
+    box-shadow: var(--inset-highlight);
 }
 .tab-btn-new {
     color: var(--accent-blue);
@@ -298,7 +313,7 @@ body {
 .menu-item:hover,
 .menu-item:focus-visible {
     color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--bg-hover);
     outline: none;
 }
 
@@ -336,9 +351,13 @@ body {
     margin-bottom: 24px;
 }
 .class-info-header h2 {
+    padding-left: 0.8rem;
+    border-left: 4px solid var(--accent-blue);
     font-family: var(--font-heading);
-    font-size: 1.8rem;
-    font-weight: 600;
+    font-size: 1.7rem;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
 }
 
 .stat-badge {
@@ -354,11 +373,11 @@ body {
     display: flex;
     align-items: center;
     gap: 20px;
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--bg-secondary);
     border: 1px solid var(--border-glass);
     padding: 10px 24px;
-    border-radius: 28px;
-    box-shadow: var(--shadow-sm);
+    border-radius: 14px;
+    box-shadow: var(--inset-highlight);
 }
 
 .podium-badge {
@@ -389,7 +408,7 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(11, 15, 25, 0.85);
+    background: rgba(13, 17, 23, 0.85);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -422,7 +441,7 @@ body {
 .student-card {
     background: var(--bg-glass);
     border: 1px solid var(--border-glass);
-    border-radius: var(--border-radius-sm);
+    border-radius: 14px;
     padding: 12px 10px;
     display: flex;
     flex-direction: column;
@@ -435,8 +454,8 @@ body {
     overflow: visible;
 }
 .student-card:hover {
-    border-color: rgba(56, 189, 248, 0.42);
-    background: #1c232d;
+    border-color: var(--accent-border);
+    background: var(--bg-hover);
     box-shadow: var(--inset-highlight), var(--shadow-md);
 }
 
@@ -448,7 +467,7 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(22, 31, 48, 0.6);
+    background: rgba(22, 27, 34, 0.6);
     border-radius: inherit; /* 卡片已改 overflow: visible，遮罩需自行圓角 */
     display: flex;
     align-items: center;
@@ -506,12 +525,12 @@ body {
     -webkit-text-fill-color: transparent;
 }
 .student-score.positive {
-    background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+    background: linear-gradient(135deg, #3fb950 0%, #56d364 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 .student-score.negative {
-    background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+    background: linear-gradient(135deg, #f85149 0%, #f87171 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -565,10 +584,10 @@ body {
     font-weight: 900;
     line-height: 1.1;
     white-space: nowrap;
-    background: linear-gradient(135deg, #fde68a 0%, #ffffff 45%, #6ee7b7 100%);
+    background: linear-gradient(135deg, #fde68a 0%, #ffffff 45%, #7ee787 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 2px 10px rgba(16, 185, 129, 0.9));
+    filter: drop-shadow(0 2px 10px rgba(63, 185, 80, 0.9));
     animation: praise-word-wobble 0.75s ease-out;
 }
 .praise-delta {
@@ -576,8 +595,8 @@ body {
     font-size: 2.6rem;
     font-weight: 700;
     line-height: 1;
-    color: #34d399;
-    text-shadow: 0 0 6px rgba(255, 255, 255, 0.9), 0 3px 18px rgba(16, 185, 129, 0.85);
+    color: #56d364;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.9), 0 3px 18px rgba(63, 185, 80, 0.85);
 }
 @keyframes praise-float {
     0%   { opacity: 0; transform: translateY(18px) scale(0.35); }
@@ -602,7 +621,7 @@ body {
     height: 24px;
     margin: -12px 0 0 -12px;
     border-radius: 50%;
-    border: 4px solid rgba(52, 211, 153, 0.95);
+    border: 4px solid rgba(86, 211, 100, 0.95);
     animation: praise-ring 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 .praise-ring-late {
@@ -643,15 +662,15 @@ body {
 @keyframes card-praise {
     0% {
         transform: scale(1);
-        border-color: rgba(16, 185, 129, 0.95);
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6), inset 0 0 34px rgba(16, 185, 129, 0.5);
+        border-color: rgba(63, 185, 80, 0.95);
+        box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.6), inset 0 0 34px rgba(63, 185, 80, 0.5);
     }
     35% { transform: scale(1.08) translateY(-5px); }
     60% { transform: scale(0.985); }
     100% {
         transform: scale(1);
         border-color: var(--border-glass);
-        box-shadow: 0 0 0 26px rgba(16, 185, 129, 0), inset 0 0 0 rgba(16, 185, 129, 0);
+        box-shadow: 0 0 0 26px rgba(63, 185, 80, 0), inset 0 0 0 rgba(63, 185, 80, 0);
     }
 }
 
@@ -682,28 +701,26 @@ body {
 }
 
 .btn-minus {
-    background: rgba(239, 68, 68, 0.1);
+    background: rgba(248, 81, 73, 0.1);
     color: var(--accent-red);
-    border: 1px solid rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(248, 81, 73, 0.15);
 }
 .btn-minus:hover {
     background: var(--accent-red);
-    color: white;
-    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+    color: var(--text-on-accent);
 }
 .btn-minus:active {
     transform: scale(0.95);
 }
 
 .btn-plus {
-    background: rgba(16, 185, 129, 0.1);
+    background: rgba(63, 185, 80, 0.1);
     color: var(--accent-green);
-    border: 1px solid rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(63, 185, 80, 0.15);
 }
 .btn-plus:hover {
     background: var(--accent-green);
-    color: white;
-    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+    color: var(--text-on-accent);
 }
 .btn-plus:active {
     transform: scale(0.95);
@@ -730,8 +747,9 @@ body {
 }
 .card-header h2 {
     font-family: var(--font-heading);
-    font-size: 1.6rem;
-    font-weight: 600;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     margin-bottom: 6px;
     display: flex;
     align-items: center;
@@ -819,7 +837,7 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
     transition: var(--transition-fast);
 }
 .vacant-box input[type="checkbox"]:checked + .vacant-label {
-    background: rgba(239, 68, 68, 0.15);
+    background: rgba(248, 81, 73, 0.15);
     border-color: var(--accent-red);
     color: var(--accent-red);
 }
@@ -864,17 +882,18 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
 
 .login-header h1 {
     font-family: var(--font-heading);
-    font-size: 1.8rem;
-    font-weight: 700;
-    margin-bottom: 4px;
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin-bottom: 6px;
+    background: var(--heading-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 .subtitle {
-    color: var(--accent-blue);
-    font-family: var(--font-heading);
-    font-weight: 600;
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    color: var(--text-secondary);
+    font-size: 1rem;
     margin-bottom: 24px;
 }
 
@@ -959,6 +978,7 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
 
 .form-group-row input[type="password"] {
     flex: 1;
+    min-width: 0;
     padding: 10px 14px;
     font-size: 0.95rem;
 }
@@ -1015,9 +1035,9 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
     justify-content: center;
     width: 56px;
     height: 56px;
-    border-radius: 50%;
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(56, 189, 248, 0.28);
     color: var(--accent-blue);
     font-size: 1.5rem;
     margin-bottom: 16px;
@@ -1026,7 +1046,7 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
 .mobile-header h2 {
     font-family: var(--font-heading);
     font-size: 1.4rem;
-    font-weight: 600;
+    font-weight: 800;
     margin-bottom: 6px;
 }
 .mobile-header p {
@@ -1047,17 +1067,17 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
     text-align: left;
 }
 .alert-danger {
-    background: rgba(239, 68, 68, 0.1);
+    background: rgba(248, 81, 73, 0.1);
     color: #f87171;
-    border: 1px solid rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(248, 81, 73, 0.2);
 }
 
 /* Mobile Login Loading Spinner inside button */
 .btn-spinner {
     width: 20px;
     height: 20px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    border-top: 2px solid white;
+    border: 2px solid rgba(8, 17, 27, 0.25);
+    border-top: 2px solid var(--text-on-accent);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
 }
@@ -1098,10 +1118,11 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
 
 .toast {
     background: var(--bg-secondary);
+    border: 1px solid var(--border-hover);
     border-left: 4px solid var(--accent-blue);
     color: var(--text-primary);
     padding: 14px 18px;
-    border-radius: 4px;
+    border-radius: 10px;
     box-shadow: var(--shadow-md);
     display: flex;
     align-items: center;
@@ -1196,7 +1217,7 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
 
 .action-btn:hover {
     color: var(--text-primary);
-    background: #293038;
+    background: var(--bg-hover);
     border-color: rgba(56, 189, 248, 0.45);
 }
 
@@ -1232,7 +1253,7 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
     flex-direction: column;
     background: var(--bg-secondary);
     border: 1px solid var(--border-hover);
-    border-radius: var(--border-radius-md);
+    border-radius: 18px;
     box-shadow: var(--inset-highlight), var(--shadow-lg);
     animation: modalSlideUp var(--transition-normal);
 }
@@ -1257,27 +1278,37 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
 
 .modal-header h3 {
     font-family: var(--font-heading);
-    font-size: 1.15rem;
-    font-weight: 600;
+    font-size: 1.18rem;
+    font-weight: 700;
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
+.modal-header h3 > i,
+.card-header h2 > i {
+    color: var(--accent-blue);
+}
+
 .modal-close {
-    background: none;
-    border: none;
-    color: var(--text-muted);
-    font-size: 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-glass);
+    color: var(--text-secondary);
+    font-size: 1.1rem;
     cursor: pointer;
-    padding: 4px 8px;
-    border-radius: var(--border-radius-sm);
+    border-radius: 8px;
     transition: all var(--transition-fast);
 }
 
 .modal-close:hover {
     color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--bg-hover);
 }
 
 .modal-body {
@@ -1337,7 +1368,7 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
     padding: 8px 10px;
     color: var(--text-muted);
     font-weight: 500;
-    background: rgba(12, 14, 32, 0.98);
+    background: var(--bg-secondary);
     border-bottom: 1px solid var(--border-glass);
     white-space: nowrap;
 }
@@ -1439,7 +1470,7 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
 }
 
 .exam-folder-head:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--bg-hover);
 }
 
 .exam-folder-head .folder-icon {
@@ -1500,8 +1531,8 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
 }
 
 .exam-file-card:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: var(--accent-blue);
+    background: var(--bg-hover);
+    border-color: var(--accent-border);
     transform: translateY(-2px);
 }
 
@@ -1523,8 +1554,8 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
 }
 
 .exam-file-icon.ppt   { color: #f97316; }
-.exam-file-icon.pdf   { color: #ef4444; }
-.exam-file-icon.img   { color: #22d3ee; }
+.exam-file-icon.pdf   { color: #f85149; }
+.exam-file-icon.img   { color: #38bdf8; }
 .exam-file-icon.other { color: var(--text-secondary); }
 
 /* min-width: 0 解掉 flex 的 min-content 底線；display: block 不可省——
@@ -1564,7 +1595,7 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
 
 /* ==================== 幸運抽籤 ==================== */
 .raffle-open-btn i {
-    color: #fbbf24;
+    color: var(--accent-blue);
 }
 
 .modal-raffle {
@@ -1609,7 +1640,11 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
 .raffle-modes {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 4px;
+    padding: 4px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-glass);
+    border-radius: 14px;
 }
 
 .raffle-mode-btn {
@@ -1621,8 +1656,8 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
     font-size: 0.92rem;
     font-weight: 600;
     color: var(--text-secondary);
-    background: var(--bg-glass);
-    border: 1px solid var(--border-glass);
+    background: transparent;
+    border: 1px solid transparent;
     border-radius: var(--border-radius-sm);
     cursor: pointer;
     white-space: nowrap;
@@ -1631,14 +1666,18 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
 
 .raffle-mode-btn:hover {
     color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--bg-hover);
 }
 
 .raffle-mode-btn.active {
+    color: var(--text-primary);
+    background: var(--bg-elevated);
+    border-color: var(--accent-border);
+    box-shadow: var(--inset-highlight);
+}
+
+.raffle-mode-btn.active i {
     color: var(--accent-blue);
-    background: rgba(56, 189, 248, 0.14);
-    border-color: rgba(56, 189, 248, 0.48);
-    box-shadow: none;
 }
 
 .raffle-mode-btn:disabled {
@@ -1738,7 +1777,7 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
     height: 120px; /* 必須與 RAFFLE_SLOT_ITEM_PX 一致 */
     overflow: hidden;
     border-radius: var(--border-radius-md);
-    background: #070812;
+    background: #0b0f15;
     border: 2px solid var(--border-glass);
     box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
 }
@@ -1864,7 +1903,7 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
     padding: 20px;
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: rgba(5, 4, 15, 0.93);
+    background: rgba(13, 17, 23, 0.94);
     animation: raffle-pop-in 0.3s ease;
 }
 
@@ -1952,8 +1991,8 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
     font-size: 0.8rem;
     color: var(--accent-green);
     border-radius: 999px;
-    background: rgba(16, 185, 129, 0.12);
-    border: 1px solid rgba(16, 185, 129, 0.35);
+    background: rgba(63, 185, 80, 0.12);
+    border: 1px solid rgba(63, 185, 80, 0.35);
 }
 
 /* 加分鈕用與學生卡片 ＋ 相同的綠色語意，觸控大螢幕上要夠大 */
@@ -1966,8 +2005,8 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
     font-family: var(--font-heading);
     font-weight: 600;
     color: var(--accent-green);
-    background: rgba(16, 185, 129, 0.15);
-    border: 1px solid rgba(16, 185, 129, 0.45);
+    background: rgba(63, 185, 80, 0.15);
+    border: 1px solid rgba(63, 185, 80, 0.45);
     border-radius: var(--border-radius-sm);
     cursor: pointer;
     transition: all var(--transition-fast);
@@ -1980,9 +2019,8 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
 
 .raffle-bonus-btn:hover,
 .raffle-bonus-all-btn:hover {
-    color: white;
+    color: var(--text-on-accent);
     background: var(--accent-green);
-    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
 }
 
 .raffle-bonus-btn:active,
@@ -2028,9 +2066,9 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:foc
 }
 
 @keyframes raffle-bonus-pop {
-    0%   { transform: scale(1);    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+    0%   { transform: scale(1);    box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.6); }
     35%  { transform: scale(1.06); }
-    100% { transform: scale(1);    box-shadow: 0 0 0 22px rgba(16, 185, 129, 0); }
+    100% { transform: scale(1);    box-shadow: 0 0 0 22px rgba(63, 185, 80, 0); }
 }
 
 /* 星星沿用 .praise-star，射出點放在中籤畫面上方三分之一 */
